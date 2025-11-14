@@ -1,5 +1,3 @@
-import {cacheLife} from "next/cache"
-
 export async function generateStaticParams() {
   return [
     { id: "1" },
@@ -21,8 +19,6 @@ export default async function IdPage({params}: {params: Promise<{id: string}>}) 
   const { id } = await params;
   
   const title = await getTitle(id);
-
-  cacheLife("max")
   
   return (
     <main>
